@@ -1,4 +1,161 @@
-body { font-family: arial, sans-serif; background: #f3f8f8;}
-.contenedor {max-width: 420px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 8px;}
-input, button{ padding: 8px; font-size: 1rem;}
-#resultado { margin-top: 16px; font-weight: bold;}
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap");
+
+:root {
+    --ink: #172032;
+    --muted: #68738a;
+    --primary: #6857d9;
+    --primary-dark: #5545bd;
+    --surface: rgba(255, 255, 255, 0.92);
+    --line: #e7e9f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(139, 125, 229, 0.22), transparent 28rem),
+        radial-gradient(circle at 85% 85%, rgba(92, 203, 180, 0.18), transparent 26rem),
+        linear-gradient(135deg, #f7f7fc 0%, #eef1f8 100%);
+}
+
+.contenedor {
+    width: min(460px, 100%);
+    padding: 38px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow:
+        0 24px 60px rgba(50, 55, 90, 0.12),
+        0 4px 14px rgba(50, 55, 90, 0.06);
+    backdrop-filter: blur(14px);
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-family: "Manrope", "DM Sans", Arial, sans-serif;
+    font-size: clamp(1.65rem, 5vw, 2.15rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-transform: capitalize;
+}
+
+.contenedor p {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 0.96rem;
+}
+
+input,
+button {
+    min-height: 50px;
+    border-radius: 12px;
+    font: inherit;
+}
+
+input {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 0 16px;
+    color: var(--ink);
+    background: #f8f8fc;
+    border: 1px solid var(--line);
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+input::placeholder {
+    color: #a0a6b7;
+}
+
+input:focus {
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(104, 87, 217, 0.12);
+}
+
+button {
+    padding: 0 18px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(104, 87, 217, 0.24);
+    outline-offset: 3px;
+}
+
+#btnSaludar {
+    width: calc(100% - 112px);
+    color: #fff;
+    background: var(--primary);
+    box-shadow: 0 10px 24px rgba(104, 87, 217, 0.22);
+}
+
+#btnSaludar:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 12px 28px rgba(104, 87, 217, 0.28);
+    transform: translateY(-1px);
+}
+
+#btnlimpia {
+    width: 100px;
+    margin-left: 8px;
+    color: #626d82;
+    background: #eef0f6;
+}
+
+#btnlimpia:hover {
+    color: var(--ink);
+    background: #e4e7ef;
+}
+
+#resultado {
+    min-height: 58px;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    color: #566179;
+    background: #f7f8fb;
+    border: 1px solid var(--line);
+    border-left: 4px solid #aaa2e8;
+    border-radius: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px;
+    }
+
+    .contenedor {
+        padding: 26px 20px;
+        border-radius: 18px;
+    }
+
+    #btnSaludar,
+    #btnlimpia {
+        width: 100%;
+        margin: 0;
+    }
+
+    #btnlimpia {
+        margin-top: 10px;
+    }
+}
